@@ -9,7 +9,7 @@ dependencies = [
     "uvicorn[standard]>=0.54",
     "pydantic-settings>=2.16",
     "sqlalchemy>=2.0",
-    "psycopg[binary]>=3.2"
+    "psycopg[binary]>=3.2",
 ]
 
 [project.optional-dependencies]
