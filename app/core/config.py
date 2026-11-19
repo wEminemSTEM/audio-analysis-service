@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     app_name: str = "Audio Analysis Service"
     environment: str = "local"
     postgres_user: str = "audio_app"
-    postgres_password: SecretStr = SecretStr("super_secret_password")
+    postgres_password: SecretStr = SecretStr("change_me")
     postgres_db: str = "audio_analysis"
     postgres_host: str = "localhost"
     postgres_port: int = 5432
