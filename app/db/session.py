@@ -28,8 +28,6 @@ def get_sessionmaker() -> sessionmaker[Session]:
 def get_db() -> Iterator[Session]:
     """Yield a request-scoped Session and close it once request is done."""
     SessionLocal = get_sessionmaker()
-    session = SessionLocal()
-    try:
+    with SessionLocal() as session:
         yield session
-    finally:
-        session.close()
+
