@@ -13,7 +13,13 @@ def get_engine() -> Engine:
     settings = get_settings()
     # pool_pre_ping: test pooled connections before reuse, so a Postgres restart
     # (docker compose down/up) doesn't cause a stale-connection error.
-    engine = create_engine(settings.database_url, pool_pre_ping=True)
+    engine = create_engine(
+        settings.database_url,
+        pool_pre_ping=True,
+        # Default timeout is minutes long per address (localhost has 2).
+        # Shortened connect timeout to 5 secs.
+        connect_args={"connect_timeout": 5},
+    )
     return engine
 
 
@@ -30,4 +36,3 @@ def get_db() -> Iterator[Session]:
     SessionLocal = get_sessionmaker()
     with SessionLocal() as session:
         yield session
-
