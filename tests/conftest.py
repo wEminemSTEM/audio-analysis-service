@@ -2,6 +2,7 @@ from collections.abc import Iterator
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from app.db.init_db import init_db
@@ -21,7 +22,11 @@ def db_session() -> Iterator[Session]:
 
     Fails if Postgres is not running. Rolls back any changes made to db when test ends
     """
-    init_db()
+    try:
+        init_db()
+    except OperationalError:
+        pytest.fail("Postgres isn't reachable: run docker compose up -d", pytrace=False)
+
     SessionLocal = get_sessionmaker()
 
     with SessionLocal() as session:
