@@ -55,6 +55,39 @@ Then open:
 - http://127.0.0.1:8000/health — health check
 - http://127.0.0.1:8000/docs — interactive API docs (Swagger UI)
 
+## Database
+
+Postgres runs in Docker Compose, reading settings from `.env`.
+
+### Start the database
+
+```powershell
+docker compose up -d
+docker compose ps     # Show containers and their status. Confirm db shows healthy before running the app or tests.
+```
+
+### View the logs
+
+```powershell
+docker compose logs db
+```
+
+### Stop the database
+
+```powershell
+docker compose down   # Stops the container; data is kept.
+```
+
+> **WARNING:** Running `docker compose down -v` deletes the database volume. Use only when you want to start with an empty database.
+
+### Enter SQL prompt
+
+```powershell
+docker compose exec db psql -U <user> -d <db>
+```
+
+> **NOTE**: Database must be running. Replace `<user>` with `POSTGRES_USER` and `<db>` with `POSTGRES_DB` in `.env` (see `.env.example`).
+
 ## Tests and linting
 
 ```bash
