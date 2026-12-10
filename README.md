@@ -123,3 +123,4 @@ Recorded as the project grows, so the reasoning behind each choice is easy to fi
 - **App factory (`create_app`)** — tests build a fresh app instance instead of sharing global state.
 - **Unversioned `/health`, versioned `/api/v1`** — infrastructure checks stay stable while the public API can evolve.
 - **Settings from environment variables** — the same code runs locally, in CI, and on AWS; secrets never live in the repo.
+- **Database in Docker Compose** — the app and tests run against real Postgres and every machine uses the same version.
