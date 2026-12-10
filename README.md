@@ -2,7 +2,7 @@
 
 Upload audio files, analyze them in a background worker (tempo, beats, spectral features, energy), and serve the results to a browser visualizer.
 
-> **Status:** Week 1 — FastAPI skeleton. See the roadmap below.
+> **Status:** Week 1 — FastAPI plus PostgreSQL in Docker Compose. See the roadmap below.
 
 ## Tech stack (planned)
 
@@ -23,12 +23,15 @@ app/
   core/config.py     # settings from environment variables / .env
   api/router.py      # collects versioned (/api/v1) routes
   api/routes/        # one module per feature (health, uploads, tracks, ...)
+  db/                # engine, sessions, Base, init_db
+  models/            # table models
 tests/               # pytest tests, using FastAPI's in-memory TestClient
+compose.yaml         # Postgres service for local development
 ```
 
 ## Running locally
 
-Requires Python 3.11+.
+Requires Python 3.11+ and Docker Desktop.
 
 **Windows (PowerShell)**
 
@@ -37,6 +40,9 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
 copy .env.example .env
+docker compose up -d
+docker compose ps   # Confirm db is healthy before moving forward.
+python -m app.db.init_db
 uvicorn app.main:app --reload
 ```
 
@@ -47,6 +53,9 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 cp .env.example .env
+docker compose up -d
+docker compose ps   # Confirm db is healthy before moving forward.
+python -m app.db.init_db
 uvicorn app.main:app --reload
 ```
 
@@ -90,15 +99,16 @@ docker compose exec db psql -U <user> -d <db>
 
 ## Tests and linting
 
-```bash
-pytest
+```powershell
+pytest                        # Database needs to be running.
+pytest -m "not integration"   # Database does not need to be running.
 ruff check .
 ```
 
 ## Roadmap
 
 - [x] FastAPI skeleton, config, health check, first tests
-- [ ] PostgreSQL via Docker Compose
+- [x] PostgreSQL via Docker Compose
 - [ ] GitHub Actions CI (lint + tests on every PR)
 - [ ] Data model, migrations, user auth
 - [ ] Upload flow: presigned URL to S3
