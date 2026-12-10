@@ -28,6 +28,7 @@ include = ["app*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["integration: needs db container running (docker compose up -d)"]
 
 [tool.ruff]
 line-length = 100
