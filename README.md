@@ -6,14 +6,14 @@ Upload audio files, analyze them in a background worker (tempo, beats, spectral 
 
 ## Tech stack (planned)
 
-| Layer | Choice |
-|---|---|
-| API | Python, FastAPI |
-| Database | PostgreSQL |
-| File storage | AWS S3 (presigned uploads) |
+| Layer           | Choice                           |
+| --------------- | -------------------------------- |
+| API             | Python, FastAPI                  |
+| Database        | PostgreSQL                       |
+| File storage    | AWS S3 (presigned uploads)       |
 | Background jobs | Queue (e.g. SQS) + Python worker |
-| Front end | React + TypeScript |
-| Infra | Docker, GitHub Actions CI, AWS |
+| Front end       | React + TypeScript               |
+| Infra           | Docker, GitHub Actions CI, AWS   |
 
 ## Project layout
 
@@ -38,7 +38,7 @@ Requires Python 3.11+ and Docker Desktop.
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
+python -m pip install -e ".[dev]"
 copy .env.example .env
 docker compose up -d
 docker compose ps   # Confirm db is healthy before moving forward.
@@ -51,7 +51,7 @@ uvicorn app.main:app --reload
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
+python -m pip install -e ".[dev]"
 cp .env.example .env
 docker compose up -d
 docker compose ps   # Confirm db is healthy before moving forward.
