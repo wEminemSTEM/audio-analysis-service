@@ -18,14 +18,16 @@ Upload audio files, analyze them in a background worker (tempo, beats, spectral 
 ## Project layout
 
 ```
+alembic/             # versions, env.py
 app/
   main.py            # create_app() factory, registers routers
   core/config.py     # settings from environment variables / .env
   api/router.py      # collects versioned (/api/v1) routes
   api/routes/        # one module per feature (health, uploads, tracks, ...)
-  db/                # engine, sessions, Base, init_db
+  db/                # engine, sessions, Base
   models/            # table models
 tests/               # pytest tests, using FastAPI's in-memory TestClient
+alembic.ini
 compose.yaml         # Postgres service for local development
 ```
 
@@ -42,7 +44,7 @@ python -m pip install -e ".[dev]"
 copy .env.example .env
 docker compose up -d
 docker compose ps   # Confirm db is healthy before moving forward.
-python -m app.db.init_db
+python -m alembic upgrade head
 uvicorn app.main:app --reload
 ```
 
@@ -55,7 +57,7 @@ python -m pip install -e ".[dev]"
 cp .env.example .env
 docker compose up -d
 docker compose ps   # Confirm db is healthy before moving forward.
-python -m app.db.init_db
+python -m alembic upgrade head
 uvicorn app.main:app --reload
 ```
 
@@ -100,6 +102,7 @@ docker compose exec db psql -U <user> -d <db>
 ## Tests and linting
 
 ```powershell
+alembic upgrade head          # Migrate database if necessary.
 pytest                        # Database needs to be running.
 pytest -m "not integration"   # Database does not need to be running.
 ruff check .
@@ -124,3 +127,4 @@ Recorded as the project grows, so the reasoning behind each choice is easy to fi
 - **Unversioned `/health`, versioned `/api/v1`** — infrastructure checks stay stable while the public API can evolve.
 - **Settings from environment variables** — the same code runs locally, in CI, and on AWS; secrets never live in the repo.
 - **Database in Docker Compose** — the app and tests run against real Postgres and every machine uses the same version.
+- **Pytest assumes migrations performed first** — tests don't migrate the development database, leaving that responsibility with the user.
