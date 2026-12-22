@@ -6,16 +6,22 @@ on:
 
 jobs:
   lint-and-test:
+    env:
+      POSTGRES_USER: test_user
+      POSTGRES_PASSWORD: test_password
+      POSTGRES_DB: test_database
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: 5432
     runs-on: ubuntu-latest
     services:
       db:
         image: postgres:17
         env:
-          POSTGRES_USER: audio_app
-          POSTGRES_PASSWORD: change_me
-          POSTGRES_DB: audio_analysis
-
+          POSTGRES_USER: ${{ env.POSTGRES_USER }}
+          POSTGRES_PASSWORD: ${{ env.POSTGRES_PASSWORD }}
+          POSTGRES_DB: ${{ env.POSTGRES_DB }}
         ports:
+          # left side must match POSTGRES_PORT
           - 5432:5432
         options: >-
           --health-cmd "pg_isready"
@@ -33,5 +39,7 @@ jobs:
         run: python -m pip install -e ".[dev]"
       - name: Run ruff check
         run: ruff check .
+      - name: Migrate tables
+        run: alembic upgrade head
       - name: Run pytest
         run: pytest
