@@ -1,4 +1,4 @@
-"""create test_item table
+"""create test_items table
 
 Revision ID: f520276f4ce6
 Revises:
