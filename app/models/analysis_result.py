@@ -13,6 +13,6 @@ class AnalysisResult(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     track_id: Mapped[int] = mapped_column(ForeignKey("tracks.id", ondelete="CASCADE"), unique=True)
-    tempo: Mapped[float | None]
+    tempo: Mapped[float | None] = mapped_column(DOUBLE_PRECISION)
     beats: Mapped[list[float]] = mapped_column(ARRAY(DOUBLE_PRECISION))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
